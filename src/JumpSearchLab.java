@@ -1,12 +1,10 @@
 public class JumpSearchLab {
 
-    // Сама реалізація алгоритму (без використання бібліотечних функцій)
     public static int jumpSearch(int[] arr, int x) {
         int n = arr.length;
         int step = (int) Math.floor(Math.sqrt(n));
         int prev = 0;
 
-        // Стрибаємо блоками
         while (arr[Math.min(step, n) - 1] < x) {
             prev = step;
             step += (int) Math.floor(Math.sqrt(n));
@@ -15,7 +13,6 @@ public class JumpSearchLab {
             }
         }
 
-        // Лінійний пошук у знайденому блоці
         while (arr[prev] < x) {
             prev++;
             if (prev == Math.min(step, n)) {
@@ -29,7 +26,6 @@ public class JumpSearchLab {
         return -1;
     }
 
-    // Блок тестування
     public static void main(String[] args) {
         int n = 100000;
         int[] arr = new int[n];
